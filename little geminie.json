@@ -1,0 +1,89 @@
+{
+  "name": "little geminie",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "754a858d-337c-4d30-be75-4d718b62ca10",
+      "name": "When chat message received",
+      "webhookId": "fb7050df-5b22-48b3-9605-77c38720ef4a"
+    },
+    {
+      "parameters": {
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f11f7752-9a32-47d1-84f8-0118025ef91d",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "cae263f0-58f8-43b3-bba9-a384484d7d50",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "m2dcBr5knGV6J2Hb",
+          "name": "Google Gemini(PaLM) Api account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "444f79b0-b9c3-40fb-b4c3-73899cd88e8c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "226fb23f79b1d874b1a5bd5603c79ef0006909ef671d32b8b9269524cb1cdb02"
+  },
+  "id": "ONwPF8lXxlKGxNmE",
+  "tags": []
+}
