@@ -1,0 +1,341 @@
+{
+  "name": "insta",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "httia              ",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "image_url",
+              "value": "={{$node[\"upload to cloud\"].json[\"secure_url\"]}}"
+            },
+            {
+              "name": "caption",
+              "value": "={{$node[\"generate caption\"].json[\"content\"]}}\n"
+            },
+            {
+              "name": "access_token",
+              "value": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1104,
+        -512
+      ],
+      "id": "b4b44089-a7c1-4a85-9d98-28ea972e46b9",
+      "name": "post",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=htish\n",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "Eu\n\n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "=\n{{$node[\"post\"].json[\"id\"]}}\n\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -848,
+        -512
+      ],
+      "id": "6c33f44a61b7d6f4",
+      "name": "publish"
+    },
+    {
+      "parameters": {
+        "url": "",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "file",
+              "outputPropertyName": "Data"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -800,
+        704
+      ],
+      "id": "9e4a45d5-4452-4f3e-aa20-e4a568590702",
+      "name": "get image",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "url": "hm",
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1328,
+        -512
+      ],
+      "id": "3829d304-4a0f-4a56-bd67-586ce4f537e7",
+      "name": "generate caption"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1248,
+        720
+      ],
+      "id": "ebf8c14e-20f2-4af9-a18a-699659432aca",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash-exp-image-generation",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash-exp-image-generation"
+        },
+        "prompt": "\"create an image that which can attract every person easily and the person has to understand anythoing easily by only seeing it is regarding to n8n and artificial inteligence  the post has to make more followers\"",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1744,
+        -320
+      ],
+      "id": "7d754323-379c-4934-9f65-2ffd6253cb30",
+      "name": "Generate an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "NhfK6",
+          "name": "Goo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "upload_preset",
+              "value": "unsigned_preset"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1536,
+        -512
+      ],
+      "id": "de59a811-8440-4bd5-bf6a-01b9ecd0094c",
+      "name": "upload to cloud"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "he",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": ""
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "input",
+              "value": "= {\n  \"data\": [\n    \"{{ $json[\"secure_url\"] }}\"\n  ]\n}\n\n\n\n\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -336,
+        864
+      ],
+      "id": "7269f2fa-4fe1-4f21-ae0f-aa46bed48d61",
+      "name": "caption"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */5 * * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2016,
+        -256
+      ],
+      "id": "2b02d549-5",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.facool",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        752
+      ],
+      "id": "b4d4674f-2162-49bc-a575-3ec622873fa5",
+      "name": "Facebook Graph API",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ILpM7ONPFV1y1U5A",
+          "name": "n8n integration"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "post": {
+      "main": [
+        [
+          {
+            "node": "publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get image": {
+      "main": [
+        []
+      ]
+    },
+    "generate caption": {
+      "main": [
+        [
+          {
+            "node": "post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "upload to cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upload to cloud": {
+      "main": [
+        [
+          {
+            "node": "generate caption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "caption": {
+      "main": [
+        []
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Generate an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ca987555-2f7b-4ed9-ad77-d8910c0c0538",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "226fb23f79b1524cb1cdb02"
+  },
+  "id": "n34HTIeU5pditB6c",
+  "tags": []
+}

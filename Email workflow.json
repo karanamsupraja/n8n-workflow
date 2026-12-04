@@ -1,0 +1,107 @@
+{
+  "name": "Email workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "3e72f704-d3b9-48cb-9c3a-ce4efd4c8629",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f4f06230-ba82-4d22-86c5-a724d1cdf1c9",
+      "name": "Webhook",
+      "webhookId": "3e72f704-d3b9-48cb-9c3a-ce4efd4c8629"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c23c0312-7789-4388-858b-40db5bc42497",
+              "name": "email",
+              "value": "message",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4752fe11-10a4-41ca-8801-b4ca7c108773",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "",
+        "subject": "submitted",
+        "emailType": "text",
+        "message": "hii hello how are you what are you doing",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "e856f0e7-e83f-493d-8b83-b9b32a3b4a08",
+      "name": "Send a message",
+      "webhookId": "192fa6b8-4740-4a9a-80e6-ba17a122016c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qCPpx0uHuGhcj5T8",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "04a7328d-a1e4-459a-b37c-edced4646ad6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "226fb23f79b1d874b1a5bd5603c79ef0006909ef671d32b8b9269524cb1cdb02"
+  },
+  "id": "zsPMHLPCHpKMhaKk",
+  "tags": []
+}
